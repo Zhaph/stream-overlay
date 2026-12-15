@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { EnvironmentInjector, Injectable, runInInjectionContext } from '@angular/core';
 import { Router } from '@angular/router';
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/auth';
@@ -24,14 +24,15 @@ export class AuthService {
 
   constructor(private afAuth: AngularFireAuth,
               public af:AngularFireDatabase,
-              private router: Router) {
+              private router: Router,
+              private injector: EnvironmentInjector) {
       //// Get auth data, then get firebase user object || null
 
       this.user = this.afAuth.authState.pipe(
       switchMap(user => {
         if (user) {
           this.loaded = true;
-          return this.af.object<User>('/users/'+user.uid).valueChanges()
+          return this.createDatabaseObject<User>('/users/' + user.uid).valueChanges();
         } else {
           this.loaded = true;
           return of(null)        
@@ -72,14 +73,18 @@ export class AuthService {
   private oAuthLogin(provider) {
     return this.afAuth.signInWithPopup(provider)
       .then((credential) => {
-        this.updateUserData(credential.user)
+        if (!credential.user) {
+          throw new Error('Google sign-in completed without a Firebase user.');
+        }
+
+        return this.updateUserData(credential.user);
       })
   }
 
   private updateUserData(user) {
     // Sets user data to firestore on login
 
-    const userRef: AngularFireObject<any> = this.af.object('/users/'+user.uid);
+    const userRef = this.createDatabaseObject<User>('/users/' + user.uid);
 
     const data: User = {
       uid: user.uid,
@@ -88,6 +93,13 @@ export class AuthService {
       photoURL: user.photoURL
     }
     return userRef.set(data);
+  }
+
+  private createDatabaseObject<T>(path: string): AngularFireObject<T> {
+    return runInInjectionContext(
+      this.injector,
+      () => this.af.object<T>(path)
+    );
   }
 
   signOut() {
