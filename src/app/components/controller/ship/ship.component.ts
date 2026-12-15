@@ -3,6 +3,7 @@ import { Ship, Upgrade } from '../../../models/Stream';
 
 
 @Component({
+  standalone: false,
   selector: 'app-ship',
   templateUrl: './ship.component.html',
   styleUrls: ['./ship.component.css']

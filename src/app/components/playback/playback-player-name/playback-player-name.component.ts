@@ -3,6 +3,7 @@ import { Player, Options } from '../../../models/Stream';
 
 
 @Component({
+  standalone: false,
   selector: 'app-playback-player-name',
   templateUrl: './playback-player-name.component.html',
   styleUrls: ['./playback-player-name.component.css']

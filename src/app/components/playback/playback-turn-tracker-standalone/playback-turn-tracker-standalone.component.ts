@@ -4,6 +4,7 @@ import { StreamService } from '../../../services/stream.service';
 import { Stream } from '../../../models/Stream';
 
 @Component({
+  standalone: false,
   selector: 'app-playback-turn-tracker-standalone',
   templateUrl: './playback-turn-tracker-standalone.component.html',
   styleUrls: ['./playback-turn-tracker-standalone.component.css']

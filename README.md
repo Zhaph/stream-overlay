@@ -2,9 +2,9 @@
 
 ## Setup
 
-Install **Node 12.10.0** (default all settings)
+Install **Node 24.19.0** (Node 24 LTS). If you use nvm, run `nvm use`.
 
-Run `npm install` in the project root directory
+Run `npm install` in the project root directory. This installs the dependencies recorded in `package-lock.json`.
 
 ## Firebase
 
@@ -52,15 +52,12 @@ Create a new firebase project (analytics optional)
 
 ## Environment Configuration
 
-Open **src/environments/environment.sample.ts** and fill in with values from your firebase config. Save a copy of this file as **src/environments/environment.ts**
+Copy **src/environments/environment.sample.ts** to **src/environments/environment.ts** then replace the placeholder values with your Firebase configuration - repeat for `prod` as needed.
 
 * {{apikey}} from Project Settings > General > Your Project > Web API Key
 * {{appname}} from Project Settings > General > Your Project > Project ID
 * {{messagingid}} from Project Settings > Cloud Messaging > Project Credentials > Sender ID
 * {{databaseURL}} from Build > Realtime Database
-
-
-
 
 ## Development server
 

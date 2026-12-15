@@ -4,6 +4,7 @@ import { timer } from 'rxjs';
 import { Timer } from '../../../models/Stream'
 
 @Component({
+  standalone: false,
   selector: 'app-playback-timer',
   templateUrl: './playback-timer.component.html',
   styleUrls: ['./playback-timer.component.css']

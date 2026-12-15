@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TimerControlComponent } from './timer-control.component';
 
@@ -6,7 +6,7 @@ describe('TimerComponent', () => {
   let component: TimerControlComponent;
   let fixture: ComponentFixture<TimerControlComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ TimerControlComponent ]
     })

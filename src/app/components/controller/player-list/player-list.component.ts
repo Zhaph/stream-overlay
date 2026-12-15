@@ -7,10 +7,10 @@ import { Options, Player, Ship, Upgrade } from '../../../models/Stream'
 declare var exportObj: any;
 declare var require: any;
 
-import * as manifest from 'assets/plugins/xwing-data2/data/manifest.json';
-import { isNumber } from 'util';
+import manifest from 'assets/plugins/xwing-data2/data/manifest.json';
 
 @Component({
+  standalone: false,
   selector: 'app-player-list',
   templateUrl: './player-list.component.html',
   styleUrls: ['./player-list.component.css']
@@ -80,7 +80,7 @@ export class PlayerListComponent implements OnInit {
             }
           }
         }
-        if (!isNumber(pilot_data.skill)){
+        if (typeof pilot_data.skill !== 'number'){
           pilot_data.skill = 0;
         }
         if (pilot_data.restriction_func != undefined){

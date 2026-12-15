@@ -1,8 +1,8 @@
 import { Component, OnInit, Input, OnChanges } from '@angular/core';
-import { log } from 'util';
 import { Ship } from '../../../models/Stream';
 
 @Component({
+  standalone: false,
   selector: 'app-dial-sheet',
   templateUrl: './dial-sheet.component.html',
   styleUrls: ['./dial-sheet.component.css']

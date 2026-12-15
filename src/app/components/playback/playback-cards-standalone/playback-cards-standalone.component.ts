@@ -5,6 +5,7 @@ import { Stream } from '../../../models/Stream';
 
 
 @Component({
+  standalone: false,
   selector: 'app-playback-cards-standalone',
   templateUrl: './playback-cards-standalone.component.html',
   styleUrls: ['./playback-cards-standalone.component.css']

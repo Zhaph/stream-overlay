@@ -1,6 +1,7 @@
 import { Component, OnInit, Input } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'app-playback-dice-vertical',
   templateUrl: './playback-dice-vertical.component.html',
   styleUrls: ['./playback-dice-vertical.component.css']

@@ -4,6 +4,7 @@ import { StreamService } from '../../../services/stream.service';
 import { Stream } from '../../../models/Stream';
 
 @Component({
+  standalone: false,
   selector: 'app-playback-timer-standalone',
   templateUrl: './playback-timer-standalone.component.html',
   styleUrls: ['./playback-timer-standalone.component.css']

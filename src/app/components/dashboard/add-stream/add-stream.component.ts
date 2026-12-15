@@ -7,6 +7,7 @@ import { AuthService } from '../../../core/auth.service'
 
 
 @Component({
+  standalone: false,
   selector: 'app-add-stream',
   templateUrl: './add-stream.component.html',
   styleUrls: ['./add-stream.component.css']

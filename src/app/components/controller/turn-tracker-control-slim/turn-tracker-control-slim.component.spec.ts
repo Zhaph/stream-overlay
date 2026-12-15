@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TurnTrackerControlSlimComponent } from './turn-tracker-control-slim.component';
 
@@ -6,7 +6,7 @@ describe('TurnTrackerControlSlimComponent', () => {
   let component: TurnTrackerControlSlimComponent;
   let fixture: ComponentFixture<TurnTrackerControlSlimComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ TurnTrackerControlSlimComponent ]
     })

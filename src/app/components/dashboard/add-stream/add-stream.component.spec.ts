@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AddStreamComponent } from './add-stream.component';
 
@@ -6,7 +6,7 @@ describe('AddStreamComponent', () => {
   let component: AddStreamComponent;
   let fixture: ComponentFixture<AddStreamComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ AddStreamComponent ]
     })

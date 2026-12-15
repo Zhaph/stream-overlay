@@ -2,11 +2,11 @@ import { Component, OnInit, EventEmitter, Input, Output } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { NgOption } from "@ng-select/ng-select";
 import { FormsModule } from '@angular/forms';
-import { log } from 'util';
 import { Ship } from '../../../models/Stream';
 
 
 @Component({
+  standalone: false,
   selector: 'app-card-control',
   templateUrl: './card-control.component.html',
   styleUrls: ['./card-control.component.css']

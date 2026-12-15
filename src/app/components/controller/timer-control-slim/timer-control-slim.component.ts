@@ -5,6 +5,7 @@ import { Timer } from '../../../models/Stream'
 
 
 @Component({
+  standalone: false,
   selector: 'app-timer-control-slim',
   templateUrl: './timer-control-slim.component.html',
   styleUrls: ['./timer-control-slim.component.css']

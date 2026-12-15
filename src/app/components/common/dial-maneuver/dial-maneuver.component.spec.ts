@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DialManeuverComponent } from './dial-maneuver.component';
 
@@ -6,7 +6,7 @@ describe('DialManeuverComponent', () => {
   let component: DialManeuverComponent;
   let fixture: ComponentFixture<DialManeuverComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ DialManeuverComponent ]
     })

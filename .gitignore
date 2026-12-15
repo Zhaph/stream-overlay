@@ -5,6 +5,7 @@
 /tmp
 /out-tsc
 /.firebase
+/.angular
 
 # dependencies
 /node_modules
@@ -47,5 +48,4 @@ Thumbs.db
 /src/environments/environment.ts
 /src/environments/environment.prod.ts
 .firebaserc
-package-lock.json
 pushlive.sh

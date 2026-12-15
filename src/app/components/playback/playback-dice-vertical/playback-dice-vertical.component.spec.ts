@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PlaybackDiceVerticalComponent } from './playback-dice-vertical.component';
 
@@ -6,7 +6,7 @@ describe('PlaybackDiceVerticalComponent', () => {
   let component: PlaybackDiceVerticalComponent;
   let fixture: ComponentFixture<PlaybackDiceVerticalComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ PlaybackDiceVerticalComponent ]
     })

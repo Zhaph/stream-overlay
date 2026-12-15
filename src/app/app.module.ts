@@ -7,14 +7,13 @@ import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 
 //Angular Fire Imports
-import { AngularFireModule } from "@angular/fire";
-import { AngularFireDatabaseModule } from "@angular/fire/database";
-import { AngularFireDatabase } from "@angular/fire/database";
-import { AngularFireAuthModule } from "@angular/fire/auth";
+import { AngularFireModule } from '@angular/fire/compat';
+import { AngularFireDatabaseModule } from '@angular/fire/compat/database';
+import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 
 //Plugin imports
-import { ColorPickerModule } from 'ngx-color-picker';
-import { NgSelectModule } from "@ng-select/ng-select";
+import { NgSelectComponent } from '@ng-select/ng-select';
+import { ColorPickerDirective } from 'ngx-color-picker';
 
 //Routing Module
 import { AppRoutingModule } from './app-routing.module';
@@ -109,18 +108,17 @@ export const firebaseConfig = environment.firebaseConfig;
   ],
   imports: [
     AngularFireModule.initializeApp(firebaseConfig),
+    AngularFireAuthModule,
+    AngularFireDatabaseModule,
     AppRoutingModule,
     BrowserModule,
-    ColorPickerModule,
     CoreModule,
     FormsModule,
     HttpClientModule,
-    NgSelectModule
+    ColorPickerDirective,
+    NgSelectComponent
   ],
   providers: [
-    AngularFireAuthModule,
-    AngularFireDatabase,
-    AngularFireDatabaseModule,
     StreamService
   ],
   bootstrap: [AppComponent]

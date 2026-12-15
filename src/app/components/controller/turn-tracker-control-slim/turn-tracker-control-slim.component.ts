@@ -2,6 +2,7 @@ import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { Options } from '../../../models/Stream';
 
 @Component({
+  standalone: false,
   selector: 'app-turn-tracker-control-slim',
   templateUrl: './turn-tracker-control-slim.component.html',
   styleUrls: ['./turn-tracker-control-slim.component.css']

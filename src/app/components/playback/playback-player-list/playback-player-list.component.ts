@@ -2,6 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { Player } from '../../../models/Stream';
 
 @Component({
+  standalone: false,
   selector: 'app-playback-player-list',
   templateUrl: './playback-player-list.component.html',
   styleUrls: ['./playback-player-list.component.css']

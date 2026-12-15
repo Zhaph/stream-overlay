@@ -4,6 +4,7 @@ import { StreamService } from '../../../services/stream.service';
 import { Stream } from '../../../models/Stream';
 
 @Component({
+  standalone: false,
   selector: 'app-playback-main',
   templateUrl: './playback-main.component.html',
   styleUrls: ['./playback-main.component.css']

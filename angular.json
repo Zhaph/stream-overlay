@@ -22,6 +22,7 @@
             ],
             "styles": [
               "src/styles.css",
+              "src/assets/fonts/xwing-miniatures.css",
               "node_modules/bootstrap/dist/css/bootstrap.css",
               "node_modules/font-awesome/css/font-awesome.css",
               "node_modules/@ng-select/ng-select/themes/default.theme.css"
@@ -37,7 +38,6 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "aot": true,
               "extractLicenses": true,
@@ -55,18 +55,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "a5stream:build"
+            "buildTarget": "a5stream:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "a5stream:build:production"
+              "buildTarget": "a5stream:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "a5stream:build"
+            "buildTarget": "a5stream:build"
           }
         },
         "test": {
@@ -83,6 +83,7 @@
             ],
             "styles": [
               "src/styles.css",
+              "src/assets/fonts/xwing-miniatures.css",
               "node_modules/bootstrap/dist/css/bootstrap.css",
               "node_modules/font-awesome/css/font-awesome.css",
               "node_modules/@ng-select/ng-select/themes/default.theme.css"
@@ -138,7 +139,6 @@
       }
     }
   },
-  "defaultProject": "a5stream",
   "schematics": {
     "@schematics/angular:component": {
       "prefix": "app",
@@ -147,5 +147,8 @@
     "@schematics/angular:directive": {
       "prefix": "app"
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

@@ -11,6 +11,7 @@ import { Stream, Options, Player, Ship, Timer } from '../../../models/Stream';
 
 
 @Component({
+  standalone: false,
   selector: 'app-controller-main',
   templateUrl: './controller-main.component.html',
   styleUrls: ['./controller-main.component.css']

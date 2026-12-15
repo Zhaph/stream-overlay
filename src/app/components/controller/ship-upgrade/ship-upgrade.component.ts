@@ -2,6 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Upgrade } from '../../../models/Stream';
 
 @Component({
+  standalone: false,
   selector: 'app-ship-upgrade',
   templateUrl: './ship-upgrade.component.html',
   styleUrls: ['./ship-upgrade.component.css']

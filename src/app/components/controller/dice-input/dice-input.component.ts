@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'app-dice-input',
   templateUrl: './dice-input.component.html',
   styleUrls: ['./dice-input.component.css']

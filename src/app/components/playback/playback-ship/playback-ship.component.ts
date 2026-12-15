@@ -4,6 +4,7 @@ import { Ship, Pilot, Upgrade, Options } from '../../../models/Stream';
 
 
 @Component({
+  standalone: false,
   selector: 'app-playback-ship',
   templateUrl: './playback-ship.component.html',
   styleUrls: ['./playback-ship.component.css']

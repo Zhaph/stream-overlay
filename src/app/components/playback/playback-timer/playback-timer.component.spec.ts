@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PlaybackTimerComponent } from './playback-timer.component';
 
@@ -6,7 +6,7 @@ describe('PlaybackTimerComponent', () => {
   let component: PlaybackTimerComponent;
   let fixture: ComponentFixture<PlaybackTimerComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ PlaybackTimerComponent ]
     })

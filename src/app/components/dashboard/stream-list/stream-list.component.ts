@@ -4,6 +4,7 @@ import { Stream } from "../../../models/Stream";
 import { map } from 'rxjs/operators';
 
 @Component({
+  standalone: false,
   selector: 'app-stream-list',
   templateUrl: './stream-list.component.html',
   styleUrls: ['./stream-list.component.css']

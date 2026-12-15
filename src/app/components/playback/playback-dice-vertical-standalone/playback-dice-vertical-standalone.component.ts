@@ -4,6 +4,7 @@ import { StreamService } from '../../../services/stream.service';
 import { Stream } from '../../../models/Stream';
 
 @Component({
+  standalone: false,
   selector: 'app-playback-dice-vertical-standalone',
   templateUrl: './playback-dice-vertical-standalone.component.html',
   styleUrls: ['./playback-dice-vertical-standalone.component.css']
