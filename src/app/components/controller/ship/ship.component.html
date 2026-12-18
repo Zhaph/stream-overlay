@@ -1,35 +1,35 @@
 <h5 class="mb-1">
     <i [(colorPicker)]=ship.color  [cpOKButton]=false  [style.color]=ship.color  (cpToggleChange)="handleColorChange(ship.color)" class='xwing-miniatures-ship xwing-miniatures-ship-{{getShipIcon(ship.xws)}}' title={{ship.name}}></i> 
     <span *ngIf="!editShipName" (click)=handleShipNameClick() [style.text-decoration]="ship.enabled ? '' : 'line-through' ">{{ship.pilot.name}}</span> <small><i *ngIf="!editShipName" class="fa fa-pencil text-secondary" (click)="editShipName = true"></i></small>
-    <input *ngIf="editShipName" type="text" [(ngModel)]="ship.pilot.name" class="form-control-sm"> <button *ngIf="editShipName" (click)="handleShipNameEdit()" class="btn btn-success btn-sm">Save</button>
+    <input *ngIf="editShipName" type="text" [(ngModel)]="ship.pilot.name" class="form-control-sm"> <button *ngIf="editShipName" type="button" (click)="handleShipNameEdit()" class="btn btn-success btn-sm">Save</button>
     <small title="Half points/Full points">(<span [style.textDecoration]="ship.hasLostHalfPoints ? 'underline' : '' ">{{halfPoints()}}</span>/{{ship.points}})</small><small *ngIf="ship.hasLostHalfPoints" (click)=hasLostHalfPointsReset() title="Reset half points"><i class="fa fa-undo text-secondary"></i></small>
     
 </h5>
 <div class="btn-toolbar" role="toolbar">
     <div class="btn-group mr-2" role="group">
-        <button class="btn btn-sm btn-outline-pilotskill" (click)="decrement('skill')"><small><i class="fa fa-minus"></i></small></button>
-        <button class="btn btn-sm btn-outline-pilotskill"><small><strong>In.{{ship.pilotskill}}</strong></small></button>
-        <button class="btn btn-sm btn-outline-pilotskill" (click)="increment('skill')"><small><i class="fa fa-plus"></i></small></button>
+        <button type="button" class="btn btn-sm btn-outline-pilotskill" (click)="decrement('skill')"><small><i class="fa fa-minus"></i></small></button>
+        <button type="button" class="btn btn-sm btn-outline-pilotskill"><small><strong>In.{{ship.pilotskill}}</strong></small></button>
+        <button type="button" class="btn btn-sm btn-outline-pilotskill" (click)="increment('skill')"><small><i class="fa fa-plus"></i></small></button>
     </div>
     <div class="btn-group mr-2" role="group">
-        <button class="btn btn-sm btn-outline-warning" (click)="decrement('hull')"><small><i class="fa fa-minus"></i></small></button>
-        <button class="btn btn-sm btn-outline-warning"><small><i class="xwing-miniatures-font xwing-miniatures-font-hull"></i> <strong>{{ship.hull}}</strong></small></button>
-        <button class="btn btn-sm btn-outline-warning" (click)="increment('hull')"><small><i class="fa fa-plus"></i></small></button>
+        <button type="button" class="btn btn-sm btn-outline-warning" (click)="decrement('hull')"><small><i class="fa fa-minus"></i></small></button>
+        <button type="button" class="btn btn-sm btn-outline-warning"><small><i class="xwing-miniatures-font xwing-miniatures-font-hull"></i> <strong>{{ship.hull}}</strong></small></button>
+        <button type="button" class="btn btn-sm btn-outline-warning" (click)="increment('hull')"><small><i class="fa fa-plus"></i></small></button>
     </div>
     <div class="btn-group" role="group">
-        <button class="btn btn-sm btn-outline-shields" (click)="decrement('shields')"><small><i class="fa fa-minus"></i></small></button>
-        <button class="btn btn-sm btn-outline-shields"><small><i class="xwing-miniatures-font xwing-miniatures-font-shield"></i> <strong>{{ship.shields}}</strong></small></button>
-        <button class="btn btn-sm btn-outline-shields" (click)="increment('shields')"><small><i class="fa fa-plus"></i></small></button>
+        <button type="button" class="btn btn-sm btn-outline-shields" (click)="decrement('shields')"><small><i class="fa fa-minus"></i></small></button>
+        <button type="button" class="btn btn-sm btn-outline-shields"><small><i class="xwing-miniatures-font xwing-miniatures-font-shield"></i> <strong>{{ship.shields}}</strong></small></button>
+        <button type="button" class="btn btn-sm btn-outline-shields" (click)="increment('shields')"><small><i class="fa fa-plus"></i></small></button>
     </div>
     <div *ngIf="ship.hasForce || ship.forceMax>0 || ship.force>0" class="btn-group ml-2" role="group">
-        <button class="btn btn-sm btn-outline-force" (click)="decrement('force')"><small><i class="fa fa-minus"></i></small></button>
-        <button class="btn btn-sm btn-outline-force"><small><i class="xwing-miniatures-font xwing-miniatures-font-forcecharge"></i> <strong>{{ship.force}}</strong></small></button>
-        <button class="btn btn-sm btn-outline-force" (click)="increment('force')"><small><i class="fa fa-plus"></i></small></button>
+        <button type="button" class="btn btn-sm btn-outline-force" (click)="decrement('force')"><small><i class="fa fa-minus"></i></small></button>
+        <button type="button" class="btn btn-sm btn-outline-force"><small><i class="xwing-miniatures-font xwing-miniatures-font-forcecharge"></i> <strong>{{ship.force}}</strong></small></button>
+        <button type="button" class="btn btn-sm btn-outline-force" (click)="increment('force')"><small><i class="fa fa-plus"></i></small></button>
     </div>
     <div *ngIf="ship.hasCharge || ship.chargeMax>0 || ship.charge>0" class="btn-group ml-2" role="group">
-        <button class="btn btn-sm btn-outline-warning" (click)="decrement('charge')"><small><i class="fa fa-minus"></i></small></button>
-        <button class="btn btn-sm btn-outline-warning"><small><i class="xwing-miniatures-font xwing-miniatures-font-charge"></i> <strong>{{ship.charge}}</strong></small></button>
-        <button class="btn btn-sm btn-outline-warning" (click)="increment('charge')"><small><i class="fa fa-plus"></i></small></button>
+        <button type="button" class="btn btn-sm btn-outline-warning" (click)="decrement('charge')"><small><i class="fa fa-minus"></i></small></button>
+        <button type="button" class="btn btn-sm btn-outline-warning"><small><i class="xwing-miniatures-font xwing-miniatures-font-charge"></i> <strong>{{ship.charge}}</strong></small></button>
+        <button type="button" class="btn btn-sm btn-outline-warning" (click)="increment('charge')"><small><i class="fa fa-plus"></i></small></button>
     </div>
 </div>
 

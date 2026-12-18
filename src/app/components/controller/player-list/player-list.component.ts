@@ -16,6 +16,8 @@ import manifest from 'assets/plugins/xwing-data2/data/manifest.json';
   styleUrls: ['./player-list.component.css']
 })
 export class PlayerListComponent implements OnInit {
+  private static nextCollapseId = 0;
+
   @Input() player: Player;
   @Input() opponent: Player;
   @Input() points: number;
@@ -41,6 +43,7 @@ export class PlayerListComponent implements OnInit {
   showPlayerNameEditInput:boolean = false;
   showPlayerSubTextEditInput:boolean = false;
   xwsErrorDisplay:string;
+  xwsErrorCollapseId = `collapseXwsError-${PlayerListComponent.nextCollapseId++}`;
   cards:string[];
   
   constructor(

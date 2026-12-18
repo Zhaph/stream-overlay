@@ -65,6 +65,7 @@ export class ControllerMainComponent implements OnInit {
     }
   };
   showStreamNameEditInput:boolean = false;
+  hasInitialStreamLoadCompleted:boolean = false;
 
   constructor(
     public streamService:StreamService,
@@ -81,6 +82,7 @@ export class ControllerMainComponent implements OnInit {
     this.key = this.route.snapshot.params['id'];
     //get stream
     this.streamService.getStream(this.key).valueChanges().subscribe(stream => {
+      const currentScrollY = this.hasInitialStreamLoadCompleted ? window.scrollY : 0;
       this.stream = stream;
       this.cdr.markForCheck();
       if (typeof this.stream.players[0].ships === 'undefined') {
@@ -115,6 +117,14 @@ export class ControllerMainComponent implements OnInit {
         this.allowed = true;
       }else{
         this.allowed = false;
+      }
+
+      if (this.hasInitialStreamLoadCompleted && this.allowed) {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: currentScrollY, left: 0, behavior: 'auto' });
+        });
+      } else {
+        this.hasInitialStreamLoadCompleted = true;
       }
     });
   }
