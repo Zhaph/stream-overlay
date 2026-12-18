@@ -268,6 +268,10 @@ export class ControllerMainComponent implements OnInit {
     this.updateStreamToParent();
   }
 
+  updatePlayers(updatedPlayers:Player[]) {
+    this.stream.players = updatedPlayers;
+  }
+
   updateStream(updatedStream:Stream) {
     this.stream = updatedStream;
     this.updateStreamToParent();

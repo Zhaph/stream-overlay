@@ -297,7 +297,7 @@
                     <div class="card-header h4 d-flex justify-content-between">
                         <div class="p-2 h4 mb-0">Turn Tracker</div>
                         <div class="p-2 h4 mb-0">
-                            <app-turn-tracker-control-slim [options]="stream.options" (updatedOptions)="updateStreamOptions($event)"></app-turn-tracker-control-slim>
+                            <app-turn-tracker-control-slim [options]="stream.options" [players]="stream.players" (updatedOptions)="updateStreamOptions($event)" (updatedPlayers)="updatePlayers($event)"></app-turn-tracker-control-slim>
                         </div>
 
                         <div class="p-2 h4 mb-0">

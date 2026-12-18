@@ -350,6 +350,30 @@ export class PlayerListComponent implements OnInit {
               nonUniqueCount++;
             }
 
+            const forceData = singlePilotData.force;
+            const forceMax = typeof forceData === 'number'
+              ? forceData
+              : (forceData && forceData.value != null ? forceData.value : 0);
+            const hasForce = forceData != null;
+
+            const chargeData = singlePilotData.charges != null
+              ? singlePilotData.charges
+              : singlePilotData.charge;
+            const chargeMax = typeof chargeData === 'number'
+              ? chargeData
+              : (chargeData && chargeData.value != null ? chargeData.value : 0);
+            const hasCharge = chargeData != null;
+            const forceRecurringAmount = forceData && typeof forceData === 'object'
+              ? (forceData.recovers != null ? forceData.recovers : 1)
+              : (typeof singlePilotData.forcerecurring === 'number'
+                ? singlePilotData.forcerecurring
+                : (hasForce ? 1 : 0));
+            const chargeRecurringAmount = typeof singlePilotData.recurring === 'number'
+              ? singlePilotData.recurring
+              : (chargeData && typeof chargeData === 'object' && chargeData.recovers != null
+                ? chargeData.recovers
+                : 0);
+
             let newShip:Ship = {
               name: singleShipData.name,
               pilot: singlePilotData,
@@ -361,7 +385,24 @@ export class PlayerListComponent implements OnInit {
               upgrades: [],
               color: shipColor,
               xws: shipName,
-              force: singlePilotData.force ? singlePilotData.force : 0,
+              force: forceMax,
+              forceMax: forceMax,
+              forceAvailable: forceMax,
+              hasForce: hasForce,
+              forceRecurring: forceRecurringAmount > 0,
+              forceRecurringAmount: forceRecurringAmount,
+              charge: chargeMax,
+              chargeMax: chargeMax,
+              chargeAvailable: chargeMax,
+              hasCharge: hasCharge,
+              chargeRecurring: singlePilotData.recurring != null
+                ? singlePilotData.recurring > 0
+                : (singlePilotData.charges && singlePilotData.charges.recovers != null
+                  ? singlePilotData.charges.recovers > 0
+                  : (singlePilotData.charge && singlePilotData.charge.recovers != null
+                    ? singlePilotData.charge.recovers > 0
+                    : false)),
+              chargeRecurringAmount: chargeRecurringAmount,
               enabled:true,
               base: (singleShipData.base != null) ? singleShipData.base : "Small",
               crits: new Array<string>(),
@@ -420,6 +461,13 @@ export class PlayerListComponent implements OnInit {
 
                 if(yasbData.charge !== undefined){
                   newUpgrade.charges = yasbData.charge;
+                  newUpgrade.maxCharges = yasbData.charge;
+                  newUpgrade.chargeRecurring = yasbData.recurring != null
+                    ? yasbData.recurring > 0
+                    : false;
+                  newUpgrade.chargeRecurringAmount = yasbData.recurring != null
+                    ? yasbData.recurring
+                    : 0;
                 }
                 newShip.upgrades.push(newUpgrade);
               }
@@ -457,6 +505,13 @@ export class PlayerListComponent implements OnInit {
                     newUpgrade.image = "https://infinitearenas.com/xw2/images/upgrades/" + (upgradeNameFixed) + ".png"
                     if(upgrade.charge !== undefined){
                       newUpgrade.charges = upgrade.charge;
+                      newUpgrade.maxCharges = upgrade.charge;
+                      newUpgrade.chargeRecurring = upgrade.recurring != null
+                        ? upgrade.recurring > 0
+                        : false;
+                      newUpgrade.chargeRecurringAmount = upgrade.recurring != null
+                        ? upgrade.recurring
+                        : 0;
                     }
 
                     if(upgrade.modifier_func !== undefined) {
@@ -465,12 +520,21 @@ export class PlayerListComponent implements OnInit {
                         shields:newShip.shields,
                         actions:[],
                         force:newShip.force,
+                        forcerecurring:newShip.forceRecurringAmount,
                         maneuvers:[]
                       };
                       upgrade.modifier_func(statCheck);
                       newShip.hull = statCheck.hull;
                       newShip.shields = statCheck.shields;
                       newShip.force = statCheck.force;
+                      newShip.forceAvailable = statCheck.force;
+                      if (statCheck.forcerecurring != null) {
+                        newShip.forceRecurringAmount = statCheck.forcerecurring;
+                        newShip.forceRecurring = statCheck.forcerecurring > 0;
+                      }
+                      if (newShip.forceMax == null || statCheck.force > newShip.forceMax) {
+                        newShip.forceMax = statCheck.force;
+                      }
                     }
                     newShip.upgrades.push(newUpgrade);
                   }
@@ -479,6 +543,8 @@ export class PlayerListComponent implements OnInit {
             };
             newShip.starthull = newShip.hull;
             newShip.startshields = newShip.shields;
+            newShip.startforce = newShip.force;
+            newShip.startcharge = newShip.charge;
             
             this.player.ships.push(newShip);
             this.calcPointsLost(); 

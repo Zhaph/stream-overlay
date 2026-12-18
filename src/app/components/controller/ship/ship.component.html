@@ -21,10 +21,15 @@
         <button class="btn btn-sm btn-outline-shields"><small><i class="xwing-miniatures-font xwing-miniatures-font-shield"></i> <strong>{{ship.shields}}</strong></small></button>
         <button class="btn btn-sm btn-outline-shields" (click)="increment('shields')"><small><i class="fa fa-plus"></i></small></button>
     </div>
-    <div *ngIf="ship.force>=0" class="btn-group ml-2" role="group">
+    <div *ngIf="ship.hasForce || ship.forceMax>0 || ship.force>0" class="btn-group ml-2" role="group">
         <button class="btn btn-sm btn-outline-force" (click)="decrement('force')"><small><i class="fa fa-minus"></i></small></button>
         <button class="btn btn-sm btn-outline-force"><small><i class="xwing-miniatures-font xwing-miniatures-font-forcecharge"></i> <strong>{{ship.force}}</strong></small></button>
         <button class="btn btn-sm btn-outline-force" (click)="increment('force')"><small><i class="fa fa-plus"></i></small></button>
+    </div>
+    <div *ngIf="ship.hasCharge || ship.chargeMax>0 || ship.charge>0" class="btn-group ml-2" role="group">
+        <button class="btn btn-sm btn-outline-warning" (click)="decrement('charge')"><small><i class="fa fa-minus"></i></small></button>
+        <button class="btn btn-sm btn-outline-warning"><small><i class="xwing-miniatures-font xwing-miniatures-font-charge"></i> <strong>{{ship.charge}}</strong></small></button>
+        <button class="btn btn-sm btn-outline-warning" (click)="increment('charge')"><small><i class="fa fa-plus"></i></small></button>
     </div>
 </div>
 

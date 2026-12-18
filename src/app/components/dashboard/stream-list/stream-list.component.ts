@@ -17,7 +17,7 @@ export class StreamListComponent implements OnInit {
     this.streamService.getStreams().subscribe(streams => {
       this.streams = streams;
       this.cdr.markForCheck();
-      console.log(this.streams);
+      //console.log(this.streams);
     });
   }
 

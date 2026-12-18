@@ -33,7 +33,9 @@ export class ShipUpgradeComponent implements OnInit {
   }
 
   increment(){
-    this.upgrade.charges++;
+    if(this.upgrade.maxCharges == null || this.upgrade.charges < this.upgrade.maxCharges) {
+      this.upgrade.charges++;
+    }
     this.updateParent();
   }
 

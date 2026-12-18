@@ -5,6 +5,9 @@ export interface Upgrade{
     type?:string;
     xws?:string;
     charges?:number;
+    maxCharges?:number;
+    chargeRecurring?:boolean;
+    chargeRecurringAmount?:number;
     image?:string;
 }
 
@@ -17,6 +20,14 @@ export interface Pilot{
     skill?:number;
     points?:number;
     force?:number;
+    forcerecurring?:number;
+    forceMax?:number;
+    forceRecurring?:boolean;
+    forceRecurringAmount?:number;
+    charge?:number;
+    charges?:number | { value?:number; recovers?:number };
+    chargeMax?:number;
+    recurring?:number;
     canonical_name?:string;
     slots?:string[];
     text?:string;
@@ -44,6 +55,19 @@ export interface Ship{
     crits?:string[];
     faction?:string;
     force?:number;
+    forceMax?:number;
+    forceAvailable?:number;
+    startforce?:number;
+    hasForce?:boolean;
+    forceRecurring?:boolean;
+    forceRecurringAmount?:number;
+    charge?:number;
+    chargeMax?:number;
+    chargeAvailable?:number;
+    hasCharge?:boolean;
+    startcharge?:number;
+    chargeRecurring?:boolean;
+    chargeRecurringAmount?:number;
     dial?:number[][];
     
 }

@@ -14,9 +14,9 @@
             <ng-container *ngIf="!options.healthAsIcons">
                 <span *ngIf="options.showPS && options.shipPSLocation=='stats'" [style.font-size]="options.shipStatFontSize + 'rem'" class="h3 ps-text mr-1 ship-initiative">{{ship.pilotskill}}</span>
                 <i [style.font-size]="options.shipStatFontSize + 'rem'" class='xwing-miniatures-font xwing-miniatures-font-hull hull-icon'></i> <span [style.font-size]="options.shipStatFontSize + 'rem'" class="h3 mr-1 ship-hull-value">{{ship.hull}}</span>
-                <i [style.font-size]="options.shipStatFontSize + 'rem'" class='xwing-miniatures-font xwing-miniatures-font-shield shield-icon'></i> <span [style.font-size]="options.shipStatFontSize + 'rem'" class="h3 ship-shield-value">{{ship.shields}}</span>
-                <span *ngIf="ship.force>0 && options.showForceCharges" class="ship-force-icon">
-                    <i [style.font-size]="options.shipStatFontSize + 'rem'" class='xwing-miniatures-font xwing-miniatures-font-forcecharge forcecharge-icon'></i> <span [style.font-size]="options.shipStatFontSize + 'rem'" class="h3 ship-force-value">{{ship.force}}</span>
+                <i [style.font-size]="options.shipStatFontSize + 'rem'" class='xwing-miniatures-font xwing-miniatures-font-shield shield-icon'></i> <span [style.font-size]="options.shipStatFontSize + 'rem'" class="h3 mr-1 ship-shield-value">{{ship.shields}}</span>
+                <span *ngIf="(ship.hasForce || ship.forceMax>0 || ship.force>0) && options.showForceCharges" class="ship-force-icon">
+                    <i [style.font-size]="options.shipStatFontSize + 'rem'" class='xwing-miniatures-font xwing-miniatures-font-forcecharge forcecharge-icon'></i> <span [style.font-size]="options.shipStatFontSize + 'rem'" class="h3 mr-1 ship-force-value">{{ship.force}}</span>
                 </span>
             </ng-container>
             <ng-container *ngIf="options.healthAsIcons">
@@ -27,6 +27,9 @@
                     <i [style.font-size]="options.shipStatFontSize + 'rem'" class='xwing-miniatures-font xwing-miniatures-font-shield shield-icon'></i>
                 </span>
             </ng-container>
+            <span *ngIf="ship.hasCharge || ship.chargeMax>0 || ship.charge>0" class="ship-charge-icon">
+                <i [style.font-size]="options.shipStatFontSize + 'rem'" class='xwing-miniatures-font xwing-miniatures-font-charge charge-icon'></i> <span [style.font-size]="options.shipStatFontSize + 'rem'" class="h3 ship-charge-value">{{ship.charge}}</span>
+            </span>
         </div>
         <p [style.font-size]="options.shipUpgradeFontSize + 'rem'" class="small">
             <span *ngFor="let upgrade of ship.upgrades; first as isFirst" class="ship-upgrades">

@@ -52,7 +52,12 @@ export class ShipComponent implements OnInit {
         if(this.ship.pilotskill > 0) this.ship.pilotskill--;
         break;
       case 'force':
-        if(this.ship.pilot.force > 0) this.ship.force--;
+        if(this.ship.force > 0) this.ship.force--;
+        this.ship.forceAvailable = this.ship.force;
+        break;
+      case 'charge':
+        if(this.ship.charge > 0) this.ship.charge--;
+        this.ship.chargeAvailable = this.ship.charge;
         break;
       default:
         break;
@@ -72,7 +77,12 @@ export class ShipComponent implements OnInit {
         this.ship.pilotskill++;
         break;
       case 'force':
-        this.ship.force++;
+        if(this.ship.forceMax == null || this.ship.force < this.ship.forceMax) this.ship.force++;
+        this.ship.forceAvailable = this.ship.force;
+        break;
+      case 'charge':
+        if(this.ship.chargeMax == null || this.ship.charge < this.ship.chargeMax) this.ship.charge++;
+        this.ship.chargeAvailable = this.ship.charge;
         break;
       default:
         break;
