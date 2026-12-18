@@ -78,11 +78,12 @@ export class AddStreamComponent implements OnInit {
   }
 
   newStreamClick() {
-    this.newStream.user = this.auth.getUserUid();
     let now = new Date;
     this.newStream.name = "New Stream - " + now.toISOString();
     let newStreamKey = this.streamService.createNewStream(this.newStream);
-    this.router.navigate(['/stream/'+newStreamKey]);
+    if (newStreamKey) {
+      this.router.navigate(['/stream/'+newStreamKey]);
+    }
   }
 
   constructor(

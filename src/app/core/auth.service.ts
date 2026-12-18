@@ -5,7 +5,7 @@ import 'firebase/compat/auth';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { AngularFireDatabase, AngularFireObject } from '@angular/fire/compat/database';
 import { Observable, of } from 'rxjs';
-import { switchMap } from 'rxjs/operators'
+import { map, shareReplay, switchMap } from 'rxjs/operators'
 
 
 interface User {
@@ -18,6 +18,7 @@ interface User {
 @Injectable()
 export class AuthService {
   user: Observable<User | null>;
+  uid: Observable<string | null>;
   loggedin: boolean;
   loaded: boolean = false;
   private currentUserUid: string | null = null;
@@ -27,6 +28,11 @@ export class AuthService {
               private router: Router,
               private injector: EnvironmentInjector) {
       //// Get auth data, then get firebase user object || null
+
+      this.uid = this.afAuth.authState.pipe(
+        map(user => user ? user.uid : null),
+        shareReplay({ bufferSize: 1, refCount: true })
+      );
 
       this.user = this.afAuth.authState.pipe(
       switchMap(user => {

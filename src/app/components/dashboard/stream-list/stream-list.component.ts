@@ -1,7 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { StreamService } from "../../../services/stream.service";
 import { Stream } from "../../../models/Stream";
-import { map } from 'rxjs/operators';
 
 @Component({
   standalone: false,
@@ -12,14 +11,13 @@ import { map } from 'rxjs/operators';
 export class StreamListComponent implements OnInit {
   streams:Stream[];
 
-  constructor(public streamService:StreamService) { }
+  constructor(public streamService:StreamService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit() {
-    this.streamService.getStreams().snapshotChanges().pipe(map(changes => {
-      return changes.map(c => ({ key: c.payload.key, ...c.payload.val() }));
-    })).subscribe(streams => {
+    this.streamService.getStreams().subscribe(streams => {
       this.streams = streams;
-      //console.log(this.streams);
+      this.cdr.markForCheck();
+      console.log(this.streams);
     });
   }
 

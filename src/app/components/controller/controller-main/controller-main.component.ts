@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 
 import { StreamService } from '../../../services/stream.service';
@@ -70,7 +70,8 @@ export class ControllerMainComponent implements OnInit {
     public streamService:StreamService,
     public router:Router,
     public route:ActivatedRoute,
-    public auth:AuthService
+    public auth:AuthService,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit() {
@@ -81,6 +82,7 @@ export class ControllerMainComponent implements OnInit {
     //get stream
     this.streamService.getStream(this.key).valueChanges().subscribe(stream => {
       this.stream = stream;
+      this.cdr.markForCheck();
       if (typeof this.stream.players[0].ships === 'undefined') {
         this.stream.players[0].ships = [];
       }

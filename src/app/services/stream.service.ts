@@ -1,24 +1,39 @@
 import { EnvironmentInjector, Injectable, runInInjectionContext } from '@angular/core';
-import { AngularFireDatabase, AngularFireList, AngularFireObject } from '@angular/fire/compat/database';
-import firebase from 'firebase/compat/app';
-import 'firebase/compat/database';
+import { AngularFireDatabase, AngularFireObject } from '@angular/fire/compat/database';
 import { Stream } from "../models/Stream";
 import { AuthService } from '../core/auth.service';
+import { Observable, of } from 'rxjs';
+import { map, switchMap } from 'rxjs/operators';
 
 
 @Injectable()
 export class StreamService {
-  streams: AngularFireList<any>;
+  streams: Observable<Stream[]>;
   stream: AngularFireObject<any>;
   
   constructor(public af:AngularFireDatabase, public auth:AuthService, private injector: EnvironmentInjector) {
-      this.streams = this.createDatabaseList(
-        '/streams',
-        ref => ref.orderByChild('user').equalTo(this.auth.getUserUid())
+      this.streams = this.auth.uid.pipe(
+        switchMap(uid => {
+          if (!uid) {
+            return of([]);
+          }
+
+          return runInInjectionContext(
+            this.injector,
+            () => this.af.list<Stream>('/streams', ref =>
+              ref.orderByChild('user').equalTo(uid)
+            ).snapshotChanges()
+          ).pipe(
+            map(changes => changes.map(change => ({
+              key: change.payload.key,
+              ...change.payload.val()
+            })))
+          );
+        })
       );
    }
 
-  getStreams():AngularFireList<any[]> {
+  getStreams():Observable<Stream[]> {
     return this.streams;
   }
 
@@ -31,26 +46,31 @@ export class StreamService {
   }
   
   deleteStream(key:string) {
-    return this.streams.remove(key);
+    return runInInjectionContext(
+      this.injector,
+      () => this.af.object('/streams/' + key).remove()
+    );
   }
 
   createNewStream(newStream:Stream) {
-    let newStreamRef = this.streams.push(newStream);
+    const uid = this.auth.getUserUid();
+    if (!uid) {
+      return null;
+    }
+
+    newStream.user = uid;
+    const newStreamRef = runInInjectionContext(
+      this.injector,
+      () => this.af.list<Stream>('/streams').push(newStream)
+    );
     return newStreamRef.key;
   }
 
   updateStream(updatedStream:Stream, key:string){
-    return this.streams.update(key, updatedStream);
-  }
-
-   private createDatabaseList(
-    path: string,
-    query: (ref: firebase.database.Reference) => firebase.database.Query
-  ): AngularFireList<any> {
     return runInInjectionContext(
       this.injector,
-      () => this.af.list(path, query)
+      () => this.af.object('/streams/' + key).update(updatedStream)
     );
   }
-  
+
 }

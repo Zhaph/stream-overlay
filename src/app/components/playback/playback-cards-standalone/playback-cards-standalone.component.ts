@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { StreamService } from '../../../services/stream.service';
 import { Stream } from '../../../models/Stream';
@@ -38,7 +38,8 @@ export class PlaybackCardsStandaloneComponent implements OnInit {
   constructor(
     public streamService:StreamService,
     public router:Router,
-    public route:ActivatedRoute
+    public route:ActivatedRoute,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit() {
@@ -47,6 +48,7 @@ export class PlaybackCardsStandaloneComponent implements OnInit {
     //get stream
     this.streamService.getStream(this.key).valueChanges().subscribe(stream => {
       this.stream = stream;
+      this.cdr.markForCheck();
     });
   }
 

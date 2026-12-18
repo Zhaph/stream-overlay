@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { StreamService } from '../../../services/stream.service';
 import { Stream } from '../../../models/Stream';
@@ -39,7 +39,8 @@ export class PlaybackMainComponent implements OnInit {
   constructor(
     public streamService:StreamService,
     public router:Router,
-    public route:ActivatedRoute
+    public route:ActivatedRoute,
+    private cdr: ChangeDetectorRef
   ) { }
 
 
@@ -59,6 +60,7 @@ export class PlaybackMainComponent implements OnInit {
       document.body.classList.add(this.stream.options.font);
 
       document.getElementById("playback-body").style.setProperty("color", this.stream.options.textColor, "important");
+      this.cdr.markForCheck();
       
       //console.log(this.stream);
     });

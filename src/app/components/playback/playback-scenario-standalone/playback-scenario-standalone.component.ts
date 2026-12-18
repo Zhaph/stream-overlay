@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { StreamService } from '../../../services/stream.service';
 import { Stream } from '../../../models/Stream';
@@ -32,7 +32,8 @@ export class PlaybackScenarioStandaloneComponent implements OnInit {
   constructor(
     public streamService:StreamService,
     public router:Router,
-    public route:ActivatedRoute
+    public route:ActivatedRoute,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit() {
@@ -41,6 +42,7 @@ export class PlaybackScenarioStandaloneComponent implements OnInit {
     //get stream
     this.streamService.getStream(this.key).valueChanges().subscribe(stream => {
       this.stream = stream;
+      this.cdr.markForCheck();
       console.log(this.stream);
       if (typeof this.stream.players[0].ships === 'undefined') {
         this.stream.players[0].ships = [];
