@@ -70,6 +70,11 @@ export class AuthService {
     return this.oAuthLogin(provider);
   }
 
+  microsoftLogin() {
+    const provider = new firebase.auth.OAuthProvider('microsoft.com');
+    return this.oAuthLogin(provider);
+  }
+
   facebookLogin() {
     const provider = new firebase.auth.FacebookAuthProvider()
     return this.oAuthLogin(provider);
