@@ -286,9 +286,6 @@ export class PlayerListComponent implements OnInit {
             case "scavengedyt1300lightfreighter":
               pilot.ship = "scavengedyt1300";
               break;
-            case "tieinterceptor":
-              pilot.ship = "tieininterceptor";
-              break;
             case "upsilonclassshuttle":
               pilot.ship = "upsilonclasscommandshuttle";
               break;
